@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="اختيارات وأفكار عملية للمنزل والمطبخ.">
+  <title>بيت أذكى | اختيارات للمنزل</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #17231d;
+      background: #f5f7f4;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; }
+
+    header {
+      padding: 3.5rem 1.25rem 2.5rem;
+      color: white;
+      background: linear-gradient(135deg, #155e45, #278463);
+    }
+
+    .wrap { width: min(1050px, 100% - 2rem); margin-inline: auto; }
+    .hero { max-width: 700px; margin-inline: auto; text-align: center; }
+    h1 { margin: 0 0 .75rem; font-size: clamp(2rem, 6vw, 3.25rem); }
+    .hero p { margin: 0; color: #e2f4eb; line-height: 1.8; }
+
+    main { padding-block: 1.5rem 3rem; }
+
+    .notice {
+      margin: 0 auto 1.25rem;
+      max-width: 800px;
+      padding: .8rem 1rem;
+      border: 1px solid #d5e5db;
+      border-radius: 12px;
+      background: #edf6f0;
+      color: #315343;
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .controls {
+      display: flex;
+      gap: .75rem;
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+    }
+
+    input, select {
+      min-width: 0;
+      padding: .8rem 1rem;
+      border: 1px solid #d5ddd7;
+      border-radius: 10px;
+      background: white;
+      color: inherit;
+      font: inherit;
+    }
+
+    input { flex: 1; }
+    select { cursor: pointer; }
+    input:focus, select:focus, a:focus-visible { outline: 3px solid #77c49e; outline-offset: 2px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #e4e9e5;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 4px 16px #1835270a;
+    }
+
+    .icon {
+      display: grid;
+      min-height: 130px;
+      place-items: center;
+      background: #edf5ef;
+      font-size: 3.5rem;
+    }
+
+    .card-body { display: flex; flex: 1; flex-direction: column; padding: 1rem; }
+    .tag { color: #39785b; font-size: .8rem; font-weight: 700; }
+    h2 { margin: .45rem 0; font-size: 1.15rem; }
+    .description { flex: 1; margin: 0 0 1rem; color: #5b665f; line-height: 1.65; }
+
+    .button {
+      display: block;
+      padding: .7rem 1rem;
+      border: 0;
+      border-radius: 9px;
+      background: #176345;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .button[aria-disabled="true"] { background: #e8ece9; color: #657069; cursor: not-allowed; }
+    #empty { padding: 2rem; color: #5b665f; text-align: center; }
+    footer { padding: 1rem; color: #657069; font-size: .85rem; text-align: center; }
+
+    @media (max-width: 540px) {
+      header { padding-block: 2.5rem 2rem; }
+      .controls { flex-direction: column; }
+      select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <h1>بيت أذكى</h1>
+      <p>أفكار وأدوات عملية تساعدك ترتّب البيت وتسهّل شغل المطبخ.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="notice">
+      إفصاح: قد تحتوي هذه الصفحة على روابط تسويق بالعمولة. إذا اشتريت من خلالها، قد أحصل على عمولة دون تكلفة إضافية عليك.
+      أضف روابطك الحقيقية بعد قبولك في برنامج العمولة.
+    </p>
+    <div class="controls">
+      <input id="search" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج">
+      <select id="category" aria-label="اختر الفئة">
+        <option value="all">كل الفئات</option>
+        <option value="kitchen">المطبخ</option>
+        <option value="organizing">التنظيم</option>
+        <option value="cleaning">التنظيف</option>
+      </select>
+    </div>
+    <section id="products" class="grid" aria-label="المنتجات"></section>
+    <p id="empty" hidden>ما لقينا نتائج. جرّب كلمة ثانية.</p>
+  </main>
+
+  <footer>تحقّق من السعر والتوفر والتقييمات في المتجر قبل الشراء.</footer>
+
+  <script>
+    // Replace each empty url with your own approved affiliate link.
+    const products = [
+      { name: "خلاط للمطبخ", category: "kitchen", label: "المطبخ", icon: "🥣", description: "فكرة عملية لتحضير العصائر والصلصات.", url: "" },
+      { name: "منظّم للأدراج", category: "organizing", label: "التنظيم", icon: "🧺", description: "يساعد على ترتيب الأدوات والأغراض الصغيرة.", url: "" },
+      { name: "مكنسة يدوية", category: "cleaning", label: "التنظيف", icon: "🧹", description: "خيار صغير للتنظيف السريع في أرجاء المنزل.", url: "" },
+      { name: "رفّ للمطبخ", category: "organizing", label: "التنظيم", icon: "🪴", description: "استفد من المساحة ورتّب مستلزمات المطبخ.", url: "" },
+      { name: "ميزان مطبخ", category: "kitchen", label: "المطبخ", icon: "⚖️", description: "يساعد على قياس المكونات بدقة أثناء التحضير.", url: "" },
+      { name: "فرشاة تنظيف", category: "cleaning", label: "التنظيف", icon: "🧽", description: "أداة بسيطة للتنظيف اليومي في المنزل.", url: "" }
+    ];
+
+    const grid = document.querySelector("#products");
+    const search = document.querySelector("#search");
+    const category = document.querySelector("#category");
+    const empty = document.querySelector("#empty");
+
+    function renderProducts() {
+      const query = search.value.trim().toLocaleLowerCase("ar");
+      const selectedCategory = category.value;
+      const visibleProducts = products.filter((product) => {
+        const matchesText = `${product.name} ${product.label} ${product.description}`
+          .toLocaleLowerCase("ar").includes(query);
+        return matchesText && (selectedCategory === "all" || product.category === selectedCategory);
+      });
+
+      grid.replaceChildren(...visibleProducts.map((product) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const icon = document.createElement("div");
+        icon.className = "icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = product.icon;
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = product.label;
+
+        const title = document.createElement("h2");
+        title.textContent = product.name;
+
+        const description = document.createElement("p");
+        description.className = "description";
+        description.textContent = product.description;
+
+        const link = document.createElement("a");
+        link.className = "button";
+        if (product.url) {
+          link.href = product.url;
+          link.target = "_blank";
+          link.rel = "sponsored nofollow noopener";
+          link.textContent = "تحقّق من المنتج";
+        } else {
+          link.href = "#";
+          link.setAttribute("aria-disabled", "true");
+          link.addEventListener("click", (event) => event.preventDefault());
+          link.textContent = "أضف رابط العمولة";
+        }
+
+        body.append(tag, title, description, link);
+        card.append(icon, body);
+        return card;
+      }));
+
+      empty.hidden = visibleProducts.length > 0;
+    }
+
+    search.addEventListener("input", renderProducts);
+    category.addEventListener("change", renderProducts);
+    renderProducts();
+  </script>
+</body>
+</html>
